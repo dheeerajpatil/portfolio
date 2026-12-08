@@ -1,0 +1,72 @@
+/* =====================================================================
+   Design tokens: "Ink & Paper"
+   Warm paper surfaces, near-black ink, one vermilion signal colour.
+   ===================================================================== */
+:root {
+  /* Colour */
+  --paper: #f2eee6;
+  --paper-2: #e9e4d9;
+  --paper-3: #ddd6c8;
+  --ink: #141311;
+  --ink-2: #2a2825;
+  --ink-soft: #57524b;
+  --ink-mute: #6f695f;
+  --line: rgba(20, 19, 17, 0.14);
+  --line-strong: rgba(20, 19, 17, 0.32);
+  --signal: #d9481a;
+  --signal-ink: #b23a12;
+  --signal-wash: rgba(217, 72, 26, 0.1);
+  --night: #121110;
+  --night-2: #1c1b19;
+  --night-line: rgba(242, 238, 230, 0.14);
+  --night-text: #ece7dd;
+  --night-mute: #a39c90;
+  --ok: #2f7a4b;
+  --warn: #9a6a00;
+  --danger: #b3261e;
+
+  /* Type */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter Tight', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.1875rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --fs-2xl: clamp(2.2rem, 1.6rem + 2.6vw, 3.75rem);
+  --fs-3xl: clamp(2.8rem, 1.8rem + 4.6vw, 6rem);
+  --fs-hero: clamp(2.6rem, 0.9rem + 9.4vw, 11rem);
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.18;
+  --lh-body: 1.6;
+
+  /* Space (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section-y: clamp(5rem, 3rem + 7vw, 10rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --max: 1360px;
+  --max-text: 68ch;
+
+  /* Shape & motion */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --dur: 0.45s;
+  --header-h: 72px;
+}
+
+/* Breakpoints (reference):
+   sm 600px · md 900px · lg 1200px */

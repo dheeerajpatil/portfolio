@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /portfolio/admin/
+Sitemap: https://dheeerajpatil.github.io/portfolio/sitemap.xml
