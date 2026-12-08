@@ -25,7 +25,7 @@ legacy/                 the previous portfolio (not deployed)
 
 ---
 
-## Local setup with XAMPP
+## Local Setup with XAMPP
 
 Requirements: XAMPP (Apache + PHP 8.1+ + MySQL/MariaDB), Node 22.18+.
 
@@ -101,6 +101,34 @@ npm run dev
 
 Open http://localhost:5173/portfolio/ for the site and http://localhost:5173/portfolio/admin/ for the CMS.
 The Vite dev server proxies `/api/*` to `http://localhost/portfolio-api`, so the browser sees one origin and the session cookie works without CORS.
+
+Admin login: **http://localhost:5173/portfolio/admin/login**
+
+| What | URL |
+|---|---|
+| Site (Vite dev server) | http://localhost:5173/portfolio/ |
+| Admin login | http://localhost:5173/portfolio/admin/login |
+| API, as the browser calls it | http://localhost:5173/api/… (proxied by Vite) |
+| API, directly through Apache | http://localhost/portfolio-api/… |
+| API health check | http://localhost/portfolio-api/health |
+
+`VITE_API_BASE_URL=/api` in `.env.local` is relative on purpose: it keeps the browser on one origin, so no CORS is involved locally.
+Database credentials live only in `api/.env`. Never put them in a `VITE_` variable, because those are bundled into the public JavaScript.
+Restart `npm run dev` after changing `.env.local` or `vite.config.ts`.
+
+### 6. Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| `/api/...` returns the site's HTML instead of JSON | The Vite proxy isn't active. Stop the dev server (Ctrl+C) and run `npm run dev` again, especially after a branch switch or a `vite.config.ts` change. |
+| `/health` says `"database": false` | MySQL isn't running, or `DB_*` in `api/.env` is wrong. Check that `portfolio_app` exists for the host in `DB_HOST` (`localhost` and `127.0.0.1` are separate MySQL users). |
+| http://localhost/portfolio-api/health returns 404 | The junction is missing (`dir C:\xampp\htdocs`) or `mod_rewrite` is disabled. |
+| Apache won't start | Port 80 or 443 is in use (often Skype or IIS). Use XAMPP Control Panel → Netstat, or change `Listen` in `httpd.conf`. |
+| Login says the session expired, or returns 403 `csrf` | The session cookie was dropped. Use `localhost` consistently (not a mix of `localhost` and `127.0.0.1`), and keep `SESSION_SECURE=0` locally (no HTTPS). |
+| Login returns 429 | Too many failed attempts from your IP: wait 15 minutes, or clear them in phpMyAdmin (`login_attempts` table). |
+| "Incorrect email or password" for a known email | Reset the password: `C:\xampp\php\php.exe api\bin\create-admin.php --email=you@example.com` (this updates the existing account; it doesn't create a duplicate). |
+| CORS error in the console | You're calling Apache directly from another origin. Use `VITE_API_BASE_URL=/api`, or add that origin to `CORS_ALLOWED_ORIGINS` in `api/.env`. |
+| Uploads fail | The image is larger than `UPLOAD_MAX_MB`, or larger than PHP's `upload_max_filesize`/`post_max_size` in `C:\xampp\php\php.ini` (restart Apache after changing it). |
 
 ---
 
